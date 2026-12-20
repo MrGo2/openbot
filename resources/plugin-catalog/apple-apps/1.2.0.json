@@ -2,7 +2,7 @@
   "slug": "apple-apps",
   "name": "Apple apps",
   "tagline": "Mail, Calendar and more on your Mac",
-  "description": "Apple apps lets agents use Mail, Calendar, Contacts, Reminders, Notes, Messages and Safari on a Mac. OpenBot starts mcp-icloud, a community server independent of Apple and OpenBot. It uses the apps on the Mac without an Apple password. You can let OpenBot request Automation access when you install the app, or wait until an agent uses it. Calendar and Contacts can ask for separate access. To read Messages, you also need imsg and Full Disk Access. Review permissions in System Settings › Privacy & Security. Agents can send email and iMessages, and change or delete data. Review each write before you approve it. For read-only access, set READ_ONLY=true in the server environment and restart the server. Data an agent reads, such as email text, goes to its model provider.",
+  "description": "Apple apps lets agents use Mail, Calendar, Contacts, Reminders, Notes, Messages and Safari on a Mac. OpenBot starts mcp-icloud, a community server independent of Apple and OpenBot. It uses the apps on the Mac without an Apple password. You can let OpenBot request Automation access when you install the app, or wait until an agent uses it. Calendar and Contacts can ask for separate access. Reading Messages needs imsg and Full Disk Access. With imsg 0.14.0 or later, agents can search across conversations even with read-only access. Review permissions in System Settings › Privacy & Security. Agents can send email and iMessages, and change or delete data. Review each write before you approve it. For read-only access, set READ_ONLY=true in the server environment and restart the server. Data an agent reads, such as email text, goes to its model provider.",
   "category": "productivity",
   "creatorName": "MrGo2",
   "iconUrl": "https://www.apple.com/apple-touch-icon.png",
@@ -21,7 +21,7 @@
       "name": "Apple apps",
       "description": "Use Mail, Calendar, Contacts, Reminders, Notes, Messages and Safari on a Mac. Allow access to each app you use.",
       "iconUrl": "https://www.apple.com/apple-touch-icon.png",
-      "server": { "name": "apple-apps", "transport": "stdio", "command": "npx", "args": ["-y", "mcp-icloud@3.4.0"] },
+      "server": { "name": "apple-apps", "transport": "stdio", "command": "npx", "args": ["-y", "mcp-icloud@3.5.0"] },
       "macAutomation": ["calendar", "mail", "notes", "reminders", "messages", "safari"]
     }
   ],

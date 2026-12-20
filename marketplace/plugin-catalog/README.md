@@ -108,23 +108,31 @@ The listing starts the community server `mcp-icloud`
 pinned because the server can read and send mail and iMessages. To update it,
 review the upstream changes, change the version in `args`, and increase the
 listing `version`. OpenBot uses its managed Bun runtime for catalog apps that
-specify `npx`. To run `npx -y mcp-icloud@3.4.0` directly, use Node.js 24 or later.
+specify `npx`. To run `npx -y mcp-icloud@3.5.0` directly, use Node.js 24 or later.
 If a saved server still uses an older version, edit the package argument in
 its MCP settings. Keep its name, agent access and environment settings.
 
 The listing starts in local mode on the Mac and needs no Apple password.
-Version 3.4.0 registers 65 tools by default. Some require cloud mode and
+Version 3.5.0 registers 66 tools by default. Some require cloud mode and
 will not work with this local setup. For read-only access, set `READ_ONLY`
 to `true` in the MCP server environment and restart the server. This leaves
-36 tools (35 read tools and `set-mode`). The setting does not limit which
+37 tools (36 read tools and `set-mode`). The setting does not limit which
 apps an agent can read. The agent can still send data it reads to its model
 provider.
 
 The app lists the six Apple apps that use Apple events in `macAutomation`.
 Contacts uses the macOS Contacts framework and needs separate Contacts
 access. Calendar can also request Calendars access for EventKit. To read
-Messages, the host needs the `imsg` command and Full Disk Access. See the
-[server permissions guide](https://github.com/MrGo2/icloud-mcp/blob/v3.4.0/docs/troubleshooting.md).
+Messages, the host needs the `imsg` command and Full Disk Access.
+`search-messages` searches across conversations in local mode only, even
+with read-only access. It needs `imsg` 0.14.0 or later. The server
+maintainers tested 0.22.0. See the
+[server permissions guide](https://github.com/MrGo2/icloud-mcp/blob/v3.5.0/docs/troubleshooting.md).
+
+`read-email` returns plain text by default in local and cloud modes.
+Set `format` to `html` to keep links and tables. The HTML option accepts
+messages up to 1 MiB including attachments. If the message has no HTML
+part, the tool returns text.
 
 On the Mac that runs the server, the listing page shows a switch, on by
 default, that asks macOS for each app right after the install, and later an "Ask for access"
